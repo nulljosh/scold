@@ -1,0 +1,10 @@
+site/fonts/
+site/kit/
+site/icon.svg
+site/apple-touch-icon.png
+site/og.png
+.wrangler/
+__pycache__/
+.DS_Store
+.venv/
+.ruff_cache/

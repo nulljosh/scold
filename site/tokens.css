@@ -1,0 +1,11 @@
+/* Scold design tokens. The same numbers as brand/kit, page 3 to 5. */
+@font-face{font-family:Crest;src:url(fonts/Crest-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Crest;src:url(fonts/Crest-Semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Crest;src:url(fonts/Crest-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Crest;src:url(fonts/Crest-Heavy.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{
+  --jay:#1B5CFF; --jay-down:#123FB8; --night:#0B1533; --row:#1A2547; --lamp:#FFCA30; --lamp-down:#E0A800;
+  --mist:#EEF2FB; --slate:#5B6785; --faint:#7886B5; --go:#12B76A; --stop:#F0384F; --stop-ink:#C81E37;
+  --r-s:8px; --r-m:24px; --r-l:48px;
+  --font:Crest,-apple-system,"SF Pro Text",Helvetica,Arial,sans-serif;
+}

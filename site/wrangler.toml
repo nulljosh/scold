@@ -1,0 +1,9 @@
+name = "scold"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "."
+
+[[routes]]
+pattern = "scold.jaybulb.com"
+custom_domain = true
