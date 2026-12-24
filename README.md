@@ -1,8 +1,6 @@
-[![Scold: a flock of jays, also a game studio](brand/kit/1-cover.png)](https://scold.jaybulb.com)
+![Scold: a flock of jays, also a game studio](brand/kit/1-cover.png)
 
 A group of jays is called a scold. [Jaybulb](https://jaybulb.com) is one jay making software. This is the whole flock, making games.
-
-**[scold.jaybulb.com](https://scold.jaybulb.com)**
 
 ## Games
 
