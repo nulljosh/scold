@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scold. A flock of jays, also a game studio.</title>
-<meta name="description" content="Scold makes games in British Columbia: Ringtails, Lantern Jack and Vancouver Vice. All free, all playable in your browser.">
+<meta name="description" content="Scold makes games in British Columbia: Ringtails, Lantern Jack, Vancouver Vice and Gastown. All free, all playable in your browser.">
 <meta name="theme-color" content="#1B5CFF">
 <meta property="og:title" content="Scold. A flock of jays, also a game studio.">
-<meta property="og:description" content="Scold makes games in British Columbia: Ringtails, Lantern Jack and Vancouver Vice. All free, all playable in your browser.">
+<meta property="og:description" content="Scold makes games in British Columbia: Ringtails, Lantern Jack, Vancouver Vice and Gastown. All free, all playable in your browser.">
 <meta property="og:image" content="https://scold.jaybulb.com/og.png">
 <meta property="og:url" content="https://scold.jaybulb.com/">
 <meta property="og:type" content="website">
@@ -18,81 +18,88 @@
 <link rel="preload" href="/fonts/Crest-Heavy.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/site.css">
-<script src="/site.js" defer></script>
+<script>document.documentElement.classList.add("js")</script>
 </head>
-<body>
-<a class="skip" href="#games">Skip to the games</a>
-
-<header class="hero">
-  <div class="wrap" style="width:100%"><nav class="nav" aria-label="Main"><a class="name" href="/">scold</a><a href="#games">Games</a><a href="#type">Type</a><a href="#kit">Brand</a></nav></div>
+<body class="home">
+<a class="skip" href="#main">Skip to the page</a>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs><g id="jay"><g class=""><g class=""><g class="b-low"><path class="b-beak" d="M583 400H960.5L959.800 402.200C923.800 469 853.200 514.400 771.900 514.400S620 469 584 402.200Z"/></g><g class="b-up"><path class="b-beak" d="M584 402.200C620 335.400 690.700 290 771.900 290S923.800 335.400 959.800 402.200Z"/></g><path class="b-body" d="M623.700 736.400H333.300V718.800C333.300 678.700 315.400 642.700 287.100 618.5V618.100C234.700 573.900 197.900 512 185.800 441.600C170.300 352.400 126.100 273.200 63 213.700C147 126.400 265.200 72 396 72C476.400 72 552 92.600 617.900 128.700C711.700 178.600 775.5 277.400 775.5 391C775.5 482.100 734.5 563.600 669.900 618.100V618.5C641.600 642.700 623.700 678.700 623.700 718.800Z"/><g class=""><rect class="b-eye" x="531" y="234" width="81" height="226" rx="17.6"/><rect class="b-eye" x="458" y="306" width="227" height="82" rx="17.6"/><circle class="b-body" cx="571" cy="347" r="23"/></g></g><g class="b-base"><rect x="334" y="756" width="290" height="55" rx="27.5"/><rect x="360" y="831" width="238" height="55" rx="27.5"/><rect x="413" y="906" width="132" height="46" rx="23"/></g></g></g></defs></svg>
+<div class="bar"><nav class="wrap nav" aria-label="Main"><a class="name" href="/"><svg class="jay-s" viewBox="63 72 897 880" aria-hidden="true"><use href="#jay"/></svg><span>scold</span></a><a href="/#games">Games</a><a href="/brand">Brand</a><a class="hide-s" href="https://github.com/nulljosh/scold">GitHub</a></nav></div>
+<header class="hero" id="top">
+  <div class="scene" aria-hidden="true"><div class="layer sun"></div><div class="layer clouds"><i class="cloud c1"><b></b><b></b><b></b></i><i class="cloud c2"><b></b><b></b><b></b></i><i class="cloud c3"><b></b><b></b><b></b></i></div><svg class="layer far" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-100 420L90 250L170 300L300 150L372 214L430 168L560 330L700 260L860 390L1010 230L1080 280L1210 110L1290 200L1360 140L1500 320L1600 270L1700 360V600H-100V600Z"/><path class="snow" d="M1210 110L1252 157L1226 150L1206 170L1188 148L1162 158ZM1360 140L1402 204L1378 190L1358 200L1326 169Z"/></svg><svg class="layer mid" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-100 380C120 280 300 300 520 350S900 440 1120 350S1500 260 1700 340V600H-100Z"/></svg><svg class="layer near" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-89 369l7 30h-14ZM-89 385l10 30h-21ZM-89 402l14 30h-28ZM-53 371l7 32h-14ZM-53 388l11 32h-22ZM-53 405l14 32h-29ZM-34 357l9 40h-18ZM-34 378l13 40h-27ZM-34 399l18 40h-36ZM26 339l12 52h-24ZM26 366l18 52h-36ZM26 394l24 52h-48ZM50 382l7 34h-15ZM50 400l11 34h-23ZM50 418l15 34h-31ZM73 381l8 36h-16ZM73 400l12 36h-24ZM73 419l16 36h-33ZM90 395l7 30h-14ZM90 411l10 30h-21ZM90 427l14 30h-28ZM122 342l12 56h-25ZM122 372l19 56h-38ZM122 402l25 56h-51ZM174 356l12 52h-24ZM174 383l18 52h-36ZM174 411l24 52h-48ZM203 399l7 33h-15ZM203 417l11 33h-23ZM203 435l15 33h-30ZM216 371l10 47h-21ZM216 395l16 47h-32ZM216 420l21 47h-43ZM262 357l12 54h-24ZM262 386l18 54h-37ZM262 414l24 54h-49ZM297 410l6 30h-13ZM297 426l10 30h-20ZM297 442l13 30h-27ZM318 371l11 48h-22ZM318 396l16 48h-33ZM318 421l22 48h-44ZM345 404l7 33h-15ZM345 421l11 33h-22ZM345 439l15 33h-30ZM374 410l6 30h-13ZM374 426l10 30h-20ZM374 442l13 30h-27ZM421 356l12 54h-24ZM421 385l18 54h-37ZM421 413l24 54h-49ZM437 394l8 36h-16ZM437 414l12 36h-25ZM437 433l16 36h-33ZM480 375l10 45h-20ZM480 399l15 45h-31ZM480 422l20 45h-41ZM510 356l12 54h-24ZM510 384l18 54h-37ZM510 412l24 54h-49ZM527 385l9 40h-18ZM527 406l13 40h-27ZM527 427l18 40h-37ZM560 384l9 41h-18ZM560 405l14 41h-28ZM560 427l18 41h-37ZM575 392l8 37h-16ZM575 412l12 37h-25ZM575 431l16 37h-33ZM629 411l6 28h-13ZM629 426l9 28h-19ZM629 441l13 28h-26ZM631 371l10 47h-21ZM631 396l16 47h-32ZM631 421l21 47h-43ZM670 379l10 44h-20ZM670 402l15 44h-30ZM670 425l20 44h-40ZM707 394l8 38h-17ZM707 414l13 38h-26ZM707 434l17 38h-34ZM757 407l7 33h-15ZM757 424l11 33h-23ZM757 442l15 33h-30ZM766 407l7 33h-15ZM766 424l11 33h-23ZM766 442l15 33h-30ZM804 404l8 36h-16ZM804 423l12 36h-24ZM804 442l16 36h-33ZM825 373l11 50h-23ZM825 400l17 50h-34ZM825 426l23 50h-46ZM854 388l10 45h-20ZM854 411l15 45h-30ZM854 435l20 45h-41ZM905 421l7 30h-14ZM905 437l10 30h-21ZM905 453l14 30h-28ZM905 412l7 34h-15ZM905 431l11 34h-23ZM905 449l15 34h-31ZM961 387l10 46h-21ZM961 412l16 46h-32ZM961 436l21 46h-42ZM972 407l8 37h-17ZM972 427l12 37h-25ZM972 446l17 37h-34ZM1000 398l9 41h-19ZM1000 420l14 41h-28ZM1000 442l19 41h-38ZM1026 381l11 49h-22ZM1026 407l16 49h-33ZM1026 433l22 49h-45ZM1087 361l13 57h-26ZM1087 391l19 57h-39ZM1087 421l26 57h-52ZM1111 359l13 57h-26ZM1111 389l19 57h-39ZM1111 419l26 57h-52ZM1116 404l8 36h-16ZM1116 424l12 36h-25ZM1116 443l16 36h-33ZM1180 366l11 51h-23ZM1180 393l17 51h-35ZM1180 420l23 51h-47ZM1191 353l13 57h-26ZM1191 383l19 57h-39ZM1191 413l26 57h-52ZM1229 358l12 53h-24ZM1229 386l18 53h-36ZM1229 413l24 53h-48ZM1247 398l7 33h-15ZM1247 416l11 33h-23ZM1247 434l15 33h-30ZM1283 398l7 31h-14ZM1283 415l10 31h-21ZM1283 432l14 31h-29ZM1311 339l13 57h-26ZM1311 369l19 57h-39ZM1311 399l26 57h-52ZM1340 401l6 27h-12ZM1340 416l9 27h-19ZM1340 430l12 27h-25ZM1360 388l7 32h-15ZM1360 406l11 32h-22ZM1360 423l15 32h-30ZM1417 371l8 38h-17ZM1417 391l13 38h-26ZM1417 411l17 38h-35ZM1429 388l6 30h-13ZM1429 404l10 30h-20ZM1429 420l13 30h-27ZM1484 362l9 40h-18ZM1484 384l13 40h-27ZM1484 405l18 40h-37ZM1487 387l6 29h-13ZM1487 403l10 29h-20ZM1487 418l13 29h-26ZM1512 379l7 32h-15ZM1512 396l11 32h-22ZM1512 413l15 32h-30ZM1564 378l7 32h-14ZM1564 395l11 32h-22ZM1564 412l14 32h-29ZM1572 355l9 42h-19ZM1572 377l14 42h-29ZM1572 400l19 42h-39ZM1610 319l13 58h-26ZM1610 350l20 58h-40ZM1610 381l26 58h-53ZM1636 351l10 44h-20ZM1636 374l15 44h-30ZM1636 397l20 44h-40Z"/><path d="M-100 429L-60 435L-20 441L20 446L60 452L100 457L140 461L180 465L220 468L260 469L300 470L340 470L380 470L420 469L460 468L500 468L540 467L580 467L620 468L660 469L700 471L740 473L780 475L820 478L860 480L900 482L940 483L980 483L1020 483L1060 482L1100 479L1140 476L1180 473L1220 468L1260 464L1300 460L1340 456L1380 452L1420 449L1460 447L1500 445L1540 443L1580 442L1620 441L1660 440L1700 438V600H-100Z"/></svg></div>
   <div class="wrap stage">
-    <div>
+    <div class="copy">
       <h1>scold</h1>
       <p class="tag">A flock of jays.<br>Also a game studio.</p>
       <div class="row"><a class="btn lamp hero-go" href="#games">See the games</a></div>
-      <p class="hint">Go on, press the eye.</p>
     </div>
     <div class="bird">
-      <button class="eye" type="button" aria-label="The bird's eye is a D-pad. Press it to change the light"></button>
-      <svg viewBox="63 72 897 880" role="img" aria-label="The Scold bird: a blue jay whose head is a light bulb"><path class="b-beak" d="M584 402.2C620 469 690.7 514.4 771.9 514.4S923.8 469 959.8 402.2C923.8 335.4 853.2 290 771.9 290S620 335.4 584 402.2Z"/><path class="b-body" d="M623.7 736.4H333.3V718.8C333.3 678.7 315.4 642.7 287.1 618.5V618.1C234.7 573.9 197.9 512 185.8 441.6C170.3 352.4 126.1 273.2 63 213.7C147 126.4 265.2 72 396 72C476.4 72 552 92.6 617.9 128.7C711.7 178.6 775.5 277.4 775.5 391C775.5 482.1 734.5 563.6 669.9 618.1V618.5C641.6 642.7 623.7 678.7 623.7 718.8Z"/><g class="pad"><rect class="b-eye" x="531" y="234" width="81" height="226" rx="17.6"/><rect class="b-eye" x="458" y="306" width="227" height="82" rx="17.6"/><circle class="b-body" cx="571" cy="347" r="23"/></g><g class="b-base"><rect x="334" y="756" width="290" height="55" rx="27.5"/><rect x="360" y="831" width="238" height="55" rx="27.5"/><rect x="413" y="906" width="132" height="46" rx="23"/></g></svg>
+      <div class="glow"></div>
+      <svg class="big" viewBox="63 72 897 880" role="img" aria-label="The Scold bird: a blue jay whose head is a light bulb and whose eye is a D-pad"><g class="b-all"><g class="b-head"><g class="b-low"><path class="b-beak" d="M583 400H960.5L959.800 402.200C923.800 469 853.200 514.400 771.900 514.400S620 469 584 402.200Z"/></g><g class="b-up"><path class="b-beak" d="M584 402.200C620 335.400 690.700 290 771.900 290S923.800 335.400 959.800 402.200Z"/></g><path class="b-body" d="M623.700 736.400H333.300V718.800C333.300 678.700 315.400 642.700 287.100 618.5V618.100C234.700 573.900 197.900 512 185.800 441.600C170.300 352.400 126.100 273.200 63 213.700C147 126.400 265.200 72 396 72C476.400 72 552 92.600 617.900 128.700C711.700 178.600 775.5 277.400 775.5 391C775.5 482.100 734.5 563.600 669.900 618.100V618.5C641.600 642.700 623.700 678.700 623.700 718.800Z"/><g class="b-pad"><rect class="b-eye" x="531" y="234" width="81" height="226" rx="17.6"/><rect class="b-eye" x="458" y="306" width="227" height="82" rx="17.6"/><circle class="b-body b-dot" cx="571" cy="347" r="23"/></g></g><g class="b-base"><rect x="334" y="756" width="290" height="55" rx="27.5"/><rect x="360" y="831" width="238" height="55" rx="27.5"/><rect x="413" y="906" width="132" height="46" rx="23"/></g></g></svg>
+      <p class="bubble" role="status"><span>Go on, press the eye.</span></p>
+      <button class="eye" type="button" aria-label="Press the bird's eye"></button>
+      <div class="over" hidden><p class="over-t">Game over</p><p class="over-n"></p><button type="button" class="btn lamp again">Continue</button></div>
     </div>
   </div>
+  <svg class="front" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 96C260 20 560 118 860 84S1330 14 1600 66V201H0Z"/></svg>
+  <div class="props" aria-hidden="true"></div>
+  <div class="hud" hidden><span class="lives" role="img"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.500C7 17.500 1 12.800 1 7.300C1 3.700 3.700 1 7 1C9 1 10.900 2 12 3.700C13.100 2 15 1 17 1C20.300 1 23 3.700 23 7.300C23 12.800 17 17.500 12 21.500Z"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.500C7 17.500 1 12.800 1 7.300C1 3.700 3.700 1 7 1C9 1 10.900 2 12 3.700C13.100 2 15 1 17 1C20.300 1 23 3.700 23 7.300C23 12.800 17 17.500 12 21.500Z"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.500C7 17.500 1 12.800 1 7.300C1 3.700 3.700 1 7 1C9 1 10.900 2 12 3.700C13.100 2 15 1 17 1C20.300 1 23 3.700 23 7.300C23 12.800 17 17.500 12 21.500Z"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.500C7 17.500 1 12.800 1 7.300C1 3.700 3.700 1 7 1C9 1 10.900 2 12 3.700C13.100 2 15 1 17 1C20.300 1 23 3.700 23 7.300C23 12.800 17 17.500 12 21.500Z"/></svg></span><button type="button" class="mute" aria-pressed="false">Sound on</button></div>
 </header>
 
-<main>
+<main id="main">
 <section class="games" id="games"><div class="wrap">
-  <h2>Three games, all free.</h2>
-  <article class="game">
-    <a href="https://ringtails.jaybulb.com" aria-label="Ringtails"><img src="/img/ringtails.jpg" width="1280" height="720" alt="Raccoons in hats lined up on a living room rug" loading="lazy"></a>
-    <div><h3>Ringtails</h3>
-    <p><b>Raccoons in somebody else's house.</b> A party game for 1 to 8, everybody playing at once. Bots fill the empty seats. Works with keyboards, gamepads and thumbs.</p>
+  <h2 class="rise">Four games, all free.</h2>
+  <article class="game rise">
+    <a class="shot" href="https://ringtails.jaybulb.com" aria-label="Ringtails"><img src="/img/ringtails.jpg" width="1280" height="720" alt="Raccoons in hats fighting over a living room" loading="lazy"><video data-src="/img/ringtails.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
+    <div><h3>Ringtails</h3><p><b>Raccoons in somebody else's house.</b> A party game for 1 to 8, everybody playing at once. Bots fill the empty seats. Works with keyboards, gamepads and thumbs.</p>
     <div class="row"><a class="btn jay" href="https://ringtails.jaybulb.com/play/" aria-label="Play Ringtails">Play</a><a class="btn line" href="https://ringtails.jaybulb.com" aria-label="About Ringtails">About it</a></div></div>
   </article>
-  <article class="game">
-    <a href="https://lanternjack.jaybulb.com" aria-label="Lantern Jack"><img src="/img/lantern-jack.jpg" width="1280" height="720" alt="A small wizard surrounded by a crowd of monsters at night" loading="lazy"></a>
-    <div><h3>Lantern Jack</h3>
-    <p><b>Last ten minutes in the dark.</b> You move, your weapons fire on their own, and the crowd keeps growing. Beat the boss and let the sun out.</p>
+  <article class="game rise">
+    <a class="shot" href="https://lanternjack.jaybulb.com" aria-label="Lantern Jack"><img src="/img/lantern-jack.jpg" width="1280" height="720" alt="A small hero surrounded by a crowd of monsters at night" loading="lazy"><video data-src="/img/lantern-jack.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
+    <div><h3>Lantern Jack</h3><p><b>Last ten minutes in the dark.</b> You move, your weapons fire on their own, and the crowd keeps growing. Beat the boss and let the sun out.</p>
     <div class="row"><a class="btn jay" href="https://lanternjack.jaybulb.com/play/" aria-label="Play Lantern Jack">Play</a><a class="btn line" href="https://lanternjack.jaybulb.com" aria-label="About Lantern Jack">About it</a></div></div>
   </article>
-  <article class="game">
-    <a href="https://vancouvervice.jaybulb.com" aria-label="Vancouver Vice"><img src="/img/vancouver-vice.jpg" width="1280" height="720" alt="Vancouver Vice art: Harbour Centre and a SeaBus at sunset, in the rain" loading="lazy"></a>
-    <div><h3>Vancouver Vice</h3>
-    <p><b>Rent is four grand and it rains nine months a year.</b> Steal a car on Granville and lose the cops on the Burrard Bridge, on a map of the real city.</p>
+  <article class="game rise">
+    <a class="shot" href="https://vancouvervice.jaybulb.com" aria-label="Vancouver Vice"><img src="/img/vancouver-vice.jpg" width="1280" height="720" alt="Vancouver Vice art: Harbour Centre and a SeaBus at sunset, in the rain" loading="lazy"></a>
+    <div><h3>Vancouver Vice</h3><p><b>Rent is four grand and it rains nine months a year.</b> Steal a car on Granville and lose the cops on the Burrard Bridge, on a map of the real city.</p>
     <div class="row"><a class="btn jay" href="https://vancouvervice.jaybulb.com/play" aria-label="Play Vancouver Vice">Play</a><a class="btn line" href="https://vancouvervice.jaybulb.com" aria-label="About Vancouver Vice">About it</a></div></div>
+  </article>
+  <article class="game rise">
+    <a class="shot" href="https://gastown.jaybulb.com" aria-label="Gastown"><img src="/img/gastown.jpg" width="1280" height="720" alt="A crew of four standing in the rain by their first shelter and generator" loading="lazy"></a>
+    <div><h3>Gastown</h3><span class="badge">Still being built</span><p><b>Raise the Steam Clock.</b> Send a crew out in the rain, build machines that run themselves, and keep the lights on. You can play it now, but we're still building it.</p>
+    <div class="row"><a class="btn jay" href="https://gastown.jaybulb.com/app/" aria-label="Play Gastown">Play</a><a class="btn line" href="https://gastown.jaybulb.com" aria-label="About Gastown">About it</a></div></div>
   </article>
 </div></section>
 
-<section class="flock" id="name">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="jay" style="--body:#0B1533;--eye:#FFCA30;--base:#0B1533;--beak:#fff"><path class="b-beak" d="M584 402.2C620 469 690.7 514.4 771.9 514.4S923.8 469 959.8 402.2C923.8 335.4 853.2 290 771.9 290S620 335.4 584 402.2Z"/><path class="b-body" d="M623.7 736.4H333.3V718.8C333.3 678.7 315.4 642.7 287.1 618.5V618.1C234.7 573.9 197.9 512 185.8 441.6C170.3 352.4 126.1 273.2 63 213.7C147 126.4 265.2 72 396 72C476.4 72 552 92.6 617.9 128.7C711.7 178.6 775.5 277.4 775.5 391C775.5 482.1 734.5 563.6 669.9 618.1V618.5C641.6 642.7 623.7 678.7 623.7 718.8Z"/><g><rect class="b-eye" x="531" y="234" width="81" height="226" rx="17.6"/><rect class="b-eye" x="458" y="306" width="227" height="82" rx="17.6"/><circle class="b-body" cx="571" cy="347" r="23"/></g><g class="b-base"><rect x="334" y="756" width="290" height="55" rx="27.5"/><rect x="360" y="831" width="238" height="55" rx="27.5"/><rect x="413" y="906" width="132" height="46" rx="23"/></g></g></defs></svg>
-  <div class="wrap">
-    <h2 class="h">A group of jays is called a scold.</h2>
-    <div><p>They are loud, clever and always up to something, which felt right.</p>
+<section class="flock"><div class="wrap">
+    <h2 class="h rise">A group of jays is called a scold.</h2>
+    <div class="rise"><p>They are loud, clever and always up to something, which felt right.</p>
     <p>One jay makes software: that is <a href="https://jaybulb.com">Jaybulb</a>, our cousin. A whole scold of them makes games.</p></div>
   </div>
-  <div class="birds" aria-hidden="true"><svg viewBox="63 72 897 880" aria-hidden="true"><use href="#jay"/></svg><svg viewBox="63 72 897 880" aria-hidden="true"><use href="#jay"/></svg><svg viewBox="63 72 897 880" aria-hidden="true"><use href="#jay"/></svg><svg viewBox="63 72 897 880" aria-hidden="true"><use href="#jay"/></svg><svg viewBox="63 72 897 880" aria-hidden="true"><use href="#jay"/></svg><svg viewBox="63 72 897 880" aria-hidden="true"><use href="#jay"/></svg></div>
+  <div class="birds" aria-hidden="true"><svg class="jay-s" viewBox="63 72 897 880" aria-hidden="true"><use href="#jay"/></svg><svg class="jay-s" viewBox="63 72 897 880" aria-hidden="true"><use href="#jay"/></svg><svg class="jay-s" viewBox="63 72 897 880" aria-hidden="true"><use href="#jay"/></svg><svg class="jay-s" viewBox="63 72 897 880" aria-hidden="true"><use href="#jay"/></svg><svg class="jay-s" viewBox="63 72 897 880" aria-hidden="true"><use href="#jay"/></svg><svg class="jay-s" viewBox="63 72 897 880" aria-hidden="true"><use href="#jay"/></svg></div>
 </section>
 
-<section class="type" id="type"><div class="wrap">
-  <h2 class="h">Crest, our own typeface.</h2>
-  <input class="try" value="Press start" aria-label="Type anything to try Crest" spellcheck="false" autocomplete="off" maxlength="40">
-  <div class="weights" role="group" aria-label="Weight"><button data-w="400" aria-pressed="false">Regular</button><button data-w="600" aria-pressed="false">Semibold</button><button data-w="700" aria-pressed="false">Bold</button><button data-w="800" aria-pressed="true">Heavy</button></div>
-  <div class="foot2"><p>Type over it. Every letter is drawn by one short program, with a tall lowercase, squarish rounds, and dots borrowed from the middle of the D-pad.</p><a class="btn lamp" href="/kit/crest-fonts.zip" download>Download Crest</a></div>
-</div></section>
-
-<section class="kit" id="kit"><div class="wrap">
-  <div class="top"><h2 class="h">The brand kit.</h2><div class="row"><a class="btn jay" href="/kit/scold-brand-kit.pdf">Open the PDF</a><a class="btn line" href="/kit/scold-logos.zip" download>Logos</a></div></div>
-  <div class="sheets">
-    <a href="/kit/2-logo.png"><img src="/kit/2-logo.jpg" width="1200" height="750" loading="lazy" alt="Logo page: clear space, smallest size and colour versions"></a>
-    <a href="/kit/3-colour.png"><img src="/kit/3-colour.jpg" width="1200" height="750" loading="lazy" alt="Colour page: Jay blue, Night, Lamp yellow and Mist"></a>
-    <a href="/kit/4-type.png"><img src="/kit/4-type.jpg" width="1200" height="750" loading="lazy" alt="Type page: Crest in four weights"></a>
-    <a href="/kit/5-screens.png"><img src="/kit/5-screens.jpg" width="1200" height="750" loading="lazy" alt="Game screens page: buttons, prompts, spacing and a pause menu"></a>
-  </div>
+<section class="peek"><div class="wrap rise">
+  <div><h2 class="h">Steal our homework.</h2><p>The logo, the colours, our own typeface and every button, on one page.</p></div>
+  <a class="btn lamp" href="/brand">Open the brand kit</a>
 </div></section>
 </main>
 
-<footer class="end"><div class="wrap">
-  <p>Made in British Columbia.</p>
-  <nav aria-label="Footer"><a href="https://github.com/nulljosh/scold">GitHub</a><a href="https://jaybulb.com">Jaybulb</a><a href="/privacy">Privacy</a><a href="mailto:info@jaybulb.com?subject=Scold">Say hello</a></nav>
-</div></footer>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-line">Thanks for not feeding the birds.</p>
+      <nav class="foot-dir" aria-label="Footer">
+        <div><h3>Play</h3><a href="https://ringtails.jaybulb.com">Ringtails</a><a href="https://lanternjack.jaybulb.com">Lantern Jack</a><a href="https://vancouvervice.jaybulb.com">Vancouver Vice</a><a href="https://gastown.jaybulb.com">Gastown</a></div>
+        <div><h3>Studio</h3><a href="/brand">Brand kit</a><a href="/brand#type">Crest typeface</a><a href="https://github.com/nulljosh/scold">Source</a></div>
+        <div><h3>Family</h3><a href="https://jaybulb.com">Jaybulb</a><a href="https://joshuatree.jaybulb.com">Joshua Tree</a><a href="https://flamingo.jaybulb.com">Flamingo</a></div>
+        <div><h3>Us</h3><a href="mailto:info@jaybulb.com?subject=Scold">Say hello</a><a href="/privacy">Privacy</a></div>
+      </nav>
+    </div>
+    <p class="foot-meta">&copy; 2026 Joshua Trommel. Code and Crest are Apache 2.0. Made in British Columbia.</p>
+  </div>
+  <div class="roost"><p class="shoo" role="status"></p><div class="wm"><span aria-hidden="true">scold</span><button type="button" class="perch p1" aria-label="Shoo a jay"><svg class="jay-s" viewBox="63 72 897 880" aria-hidden="true"><use href="#jay"/></svg></button><button type="button" class="perch p2" aria-label="Shoo a jay"><svg class="jay-s" viewBox="63 72 897 880" aria-hidden="true"><use href="#jay"/></svg></button><button type="button" class="perch p3" aria-label="Shoo a jay"><svg class="jay-s" viewBox="63 72 897 880" aria-hidden="true"><use href="#jay"/></svg></button><button type="button" class="perch p4" aria-label="Shoo a jay"><svg class="jay-s" viewBox="63 72 897 880" aria-hidden="true"><use href="#jay"/></svg></button><button type="button" class="perch p5" aria-label="Shoo a jay"><svg class="jay-s" viewBox="63 72 897 880" aria-hidden="true"><use href="#jay"/></svg></button></div></div>
+</footer>
+<script src="/site.js" defer></script>
+<script src="/bird.js" defer></script>
 </body>
 </html>
