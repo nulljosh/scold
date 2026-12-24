@@ -8,5 +8,5 @@ Joshua's game studio, cousin of Jaybulb. This repo is the brand, the Crest typef
 - `type/build_font.py` draws Crest. After a change, copy the ttf files to `~/Library/Fonts`, then rebuild every page.
 - `tools/kit.py [page/5 logo/icon ...]` draws in Pixelmator Pro. It imports `pxkit.py` from the `logo` skill, which drives turing's `pxm.py`. One document at a time.
 - `sh tools/site.sh` copies brand files into `site/` (gitignored there); `sh tools/site.sh deploy` puts it live. A push deploys nothing.
-- Only show games that are live, with real pictures.
+- Only show games that are live, with real footage (`site/img/*.mp4`, under 10 seconds, no sound). The footer is one dithered bird on a canvas in `site/site.js`, never big text.
 - Test the page on a phone size and in dark mode before deploying.

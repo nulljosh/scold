@@ -225,7 +225,7 @@
     [523, 659, 784, 1047, 1319].forEach((f, i) => note(f, f, i * .09, .16, "square", .4));
     const wide = hero.clientWidth;
     for (let i = 0; i < 30; i++) {
-      const h = prop("lives", heart, (i * 197) % wide, -50), wait = (i * 71) % 900;
+      const h = prop("lives", heart, (i * .618 % 1) * wide, -50), wait = (i * 71) % 900;
       move(h, [{ transform: "none" }, { transform: `translateY(${hero.clientHeight + 90}px) rotate(${(i % 2 ? 1 : -1) * 200}deg)` }], 1500, { delay: wait, easing: "ease-in", fill: "backwards" });
       later(wait + 1500, () => h.remove());
     }

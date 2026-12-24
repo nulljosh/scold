@@ -187,13 +187,11 @@ svg.layer{bottom:0;height:78%}
 .foot-dir{display:grid;grid-template-columns:repeat(4,auto);gap:32px;justify-content:space-between}
 .foot-dir h3{font-size:16px;font-weight:700;margin-bottom:8px}.foot-dir a{display:block;padding:9px 0;text-decoration:none;font-size:17px}.foot-dir a:hover{text-decoration:underline;text-underline-offset:4px}
 .foot-meta{margin-top:64px;padding-top:24px;border-top:2px solid #4A7DFF;font-size:16px}
-.roost{position:relative;padding-top:clamp(96px,13vw,200px);text-align:center}
-.shoo{position:absolute;top:36px;left:0;right:0;font-weight:700;font-size:20px}
-.wm{position:relative;display:inline-block;font-weight:800;font-size:35vw;line-height:1;height:.66em;letter-spacing:0;color:var(--jay-down);text-align:left;width:2.748em;font-kerning:none;margin-bottom:-.02em}
-.wm span{position:absolute;left:0;top:-.205em;line-height:1.2}
-.perch{position:absolute;width:.2em;padding:0;border:0;background:none;cursor:pointer;font-size:1em;translate:-50% -100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%}
-.perch svg{width:100%}.perch:after{content:"";position:absolute;inset:min(0px,(100% - 48px)/2)}.perch:hover{rotate:-8deg}.perch:focus-visible{outline:4px solid var(--lamp);outline-offset:2px}
-.p1{left:.286em;top:.19em}.p2{left:.8em;top:.19em;width:.13em}.p3{left:1.479em;top:.19em;width:.24em}.p4{left:1.943em;top:.002em;width:.15em}.p5{left:2.56em;top:.002em;width:.19em}
+.foot{position:relative}
+.dots{display:block;width:100%;margin-top:40px;height:clamp(320px,42vw,600px);padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow:hidden}
+.dots:focus-visible{outline:4px solid var(--lamp);outline-offset:-8px;border-radius:var(--r-m)}
+.dots canvas{display:block;image-rendering:pixelated}
+.shoo{position:absolute;bottom:clamp(300px,39.5vw,565px);left:50%;translate:-50% 0;width:max-content;max-width:min(420px,88vw);background:var(--lamp);color:var(--night);padding:12px 20px;border-radius:20px 20px 20px 6px;font-weight:700;font-size:18px;line-height:1.25;pointer-events:none}.shoo:empty{display:none}
 
 .page{max-width:720px;margin:0 auto;padding:120px 24px 96px}.page h1{font-size:56px;margin:0 0 8px}.page h2{font-size:26px;margin:40px 0 8px}
 

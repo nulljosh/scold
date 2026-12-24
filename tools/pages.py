@@ -85,7 +85,7 @@ FOOT = '''
     <div class="foot-top">
       <p class="foot-line">Thanks for not feeding the birds.</p>
       <nav class="foot-dir" aria-label="Footer">
-        <div><h3>Play</h3><a href="https://ringtails.jaybulb.com">Ringtails</a><a href="https://lanternjack.jaybulb.com">Lantern Jack</a><a href="https://vancouvervice.jaybulb.com">Vancouver Vice</a><a href="https://gastown.jaybulb.com">Gastown</a></div>
+        <div><h3>Play</h3><a href="https://vancouvervice.jaybulb.com">Vancouver Vice</a><a href="https://ringtails.jaybulb.com">Ringtails</a><a href="https://lanternjack.jaybulb.com">Lantern Jack</a><a href="https://gastown.jaybulb.com">Gastown</a></div>
         <div><h3>Studio</h3><a href="/brand">Brand kit</a><a href="/brand#type">Crest typeface</a><a href="https://github.com/nulljosh/scold">Source</a></div>
         <div><h3>Family</h3><a href="https://jaybulb.com">Jaybulb</a><a href="https://joshuatree.jaybulb.com">Joshua Tree</a><a href="https://flamingo.jaybulb.com">Flamingo</a></div>
         <div><h3>Us</h3><a href="mailto:%s?subject=Scold">Say hello</a><a href="/privacy">Privacy</a></div>
@@ -93,29 +93,27 @@ FOOT = '''
     </div>
     <p class="foot-meta">&copy; 2026 Joshua Trommel. Code and Crest are Apache 2.0. Made in British Columbia.</p>
   </div>
-  <div class="roost"><p class="shoo" role="status"></p><div class="wm"><span aria-hidden="true">scold</span>%s</div></div>
+  <button type="button" class="dots" aria-label="Poke the footer bird"><canvas></canvas></button><p class="shoo" role="status"></p>
 </footer>
 <script src="/site.js" defer></script>%s
 </body>
 </html>
 '''
-PERCH = "".join('<button type="button" class="perch p%d" aria-label="Shoo a jay">%s</button>' % (i, JAY) for i in range(1, 6))
-
-
 def foot(more=""):
-    return FOOT % (MAIL, PERCH, more)
+    return FOOT % (MAIL, more)
 
 
 HEART = '<svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.500C7 17.500 1 12.800 1 7.300C1 3.700 3.700 1 7 1C9 1 10.900 2 12 3.700C13.100 2 15 1 17 1C20.300 1 23 3.700 23 7.300C23 12.800 17 17.500 12 21.500Z"/></svg>'
 
+# Most impressive first.
 GAMES = [
+    ("Vancouver Vice", "https://vancouvervice.jaybulb.com", "/play", "vancouver-vice", True, "Driving through downtown Vancouver",
+     "Rent is four grand and it rains nine months a year.", "Steal a car on Granville and lose the cops on the Burrard Bridge, on a map of the real city."),
     ("Ringtails", "https://ringtails.jaybulb.com", "/play/", "ringtails", True, "Raccoons in hats fighting over a living room",
      "Raccoons in somebody else's house.", "A party game for 1 to 8, everybody playing at once. Bots fill the empty seats. Works with keyboards, gamepads and thumbs."),
     ("Lantern Jack", "https://lanternjack.jaybulb.com", "/play/", "lantern-jack", True, "A small hero surrounded by a crowd of monsters at night",
      "Last ten minutes in the dark.", "You move, your weapons fire on their own, and the crowd keeps growing. Beat the boss and let the sun out."),
-    ("Vancouver Vice", "https://vancouvervice.jaybulb.com", "/play", "vancouver-vice", False, "Vancouver Vice art: Harbour Centre and a SeaBus at sunset, in the rain",
-     "Rent is four grand and it rains nine months a year.", "Steal a car on Granville and lose the cops on the Burrard Bridge, on a map of the real city."),
-    ("Gastown", "https://gastown.jaybulb.com", "/app/", "gastown", False, "A crew of four standing in the rain by their first shelter and generator",
+    ("Gastown", "https://gastown.jaybulb.com", "/app/", "gastown", True, "A crew of four standing in the rain by their first shelter and generator",
      "Raise the Steam Clock.", "Send a crew out in the rain, build machines that run themselves, and keep the lights on. You can play it now, but we're still building it.", "Still being built"),
 ]
 
@@ -132,7 +130,7 @@ def game(name, url, play, img, film, alt, lead, words, badge=""):
 
 
 def index():
-    desc = "Scold makes games in British Columbia: Ringtails, Lantern Jack, Vancouver Vice and Gastown. All free, all playable in your browser."
+    desc = "Scold makes games in British Columbia: Vancouver Vice, Ringtails, Lantern Jack and Gastown. All free, all playable in your browser."
     page = HEAD % dict(title="Scold. A flock of jays, also a game studio.", desc=desc, path="/", more="", cls="home")
     page += '''<header class="hero" id="top">
   <div class="scene" aria-hidden="true">%s</div>

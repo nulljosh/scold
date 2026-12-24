@@ -4,9 +4,9 @@ A group of jays is called a scold. [Jaybulb](https://jaybulb.com) is one jay mak
 
 ## Games
 
+- [Vancouver Vice](https://vancouvervice.jaybulb.com): steal a car in the real Vancouver
 - [Ringtails](https://ringtails.jaybulb.com): raccoons in somebody else's house, for 1 to 8 players
 - [Lantern Jack](https://lanternjack.jaybulb.com): last ten minutes in the dark
-- [Vancouver Vice](https://vancouvervice.jaybulb.com): steal a car in the real Vancouver
 - [Gastown](https://gastown.jaybulb.com): send a crew out in the rain and raise the Steam Clock. Still being built
 
 You can play all of them in your browser.
