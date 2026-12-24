@@ -33,7 +33,7 @@ if (!calm.matches && !navigator.connection?.saveData) all("video[data-src]").for
 // Footer: the bird in dots. Every square is ink or nothing, picked by an 8 by 8 Bayer screen. It hums rings, a scan band rolls down it,
 // it flinches from the pointer, and a poke knocks it to pieces for a moment. 24 pictures a second, only while on screen.
 const dots = one(".dots");
-if (dots) {
+if (dots) (() => { // a function, not a bare block: Safari 16 loses variables that live in a block
   const show = dots.firstElementChild, pen = show.getContext("2d"), map = document.createElement("canvas"), draw = map.getContext("2d", { willReadFrequently: true }), say = one(".shoo");
   const body = new Path2D("M623.7 736.4H333.3V718.8C333.3 678.7 315.4 642.7 287.1 618.5C234.7 573.9 197.9 512 185.8 441.6C170.3 352.4 126.1 273.2 63 213.7C147 126.4 265.2 72 396 72C476.4 72 552 92.6 617.9 128.7C711.7 178.6 775.5 277.4 775.5 391C775.5 482.1 734.5 563.6 669.9 618.5C641.6 642.7 623.7 678.7 623.7 718.8Z");
   const up = new Path2D("M584 402.2C620 335.4 690.7 290 771.9 290S923.8 335.4 959.8 402.2Z"), low = new Path2D("M584 402.2C620 469 690.7 514.4 771.9 514.4S923.8 469 959.8 402.2Z");
@@ -101,7 +101,7 @@ if (dots) {
     dispatchEvent(new CustomEvent("peep"));
     say.textContent = ["Rude.", `That's ${count.toLocaleString("en-CA")} dots you just hurt.`, "There's a bigger one at the top. Bother that one.", "I'm telling the flock."][pokes++ % 4];
   });
-}
+})();
 
 // Brand page
 const word = one(".try"), weights = all(".weights button");

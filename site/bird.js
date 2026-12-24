@@ -1,6 +1,7 @@
 // The bird's act. Every press of the eye runs the next gag, and each one costs it a bit more patience.
 // Its eye is a D-pad, so up up down down left right left right works too, on the eye or on the arrow keys.
-{
+// A function, not a bare block: Safari 16 loses variables that live in a block.
+(() => {
   const root = document.documentElement, hero = one(".hero"), props = one(".props"), bird = one(".bird"), eye = one(".eye"), hud = one(".hud");
   const part = Object.fromEntries(["all", "head", "up", "low", "pad", "dot"].map(n => [n, one(".big .b-" + n)]));
   const bubble = one(".bubble"), said = bubble.firstElementChild, over = one(".over"), lives = one(".lives"), heart = lives.innerHTML.split("</svg>")[0] + "</svg>";
@@ -282,4 +283,4 @@
       if (!going) { going = true; requestAnimationFrame(step); }
     }, { passive: true });
   }
-}
+})();
