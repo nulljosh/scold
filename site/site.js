@@ -102,23 +102,6 @@ if (dots) (() => { // a function, not a bare block: Safari 16 loses variables th
   });
 })();
 
-// Footer: can't decide? Spin the names and land on one.
-const pick = one(".pick-go");
-pick?.addEventListener("click", () => {
-  const games = all(".foot-dir .play a"), link = one(".pick-link");
-  let turns = calm.matches ? 1 : 12;
-  pick.disabled = true;
-  link.textContent = "";
-  (function spin() {
-    const game = games[Math.random() * games.length | 0];
-    pick.textContent = game.textContent;
-    if (--turns > 0) return setTimeout(spin, 70 + (12 - turns) * 9);
-    link.href = game.href; link.textContent = `Play ${game.textContent} \u203a`;
-    pick.textContent = "Pick again"; pick.disabled = false;
-    dispatchEvent(new CustomEvent("peep"));
-  })();
-});
-
 // Brand page
 const word = one(".try"), weights = all(".weights button");
 weights.forEach(b => b.addEventListener("click", () => {

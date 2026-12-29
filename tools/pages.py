@@ -90,20 +90,9 @@ HEART = '<svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.500C7 17.50
 FOOT = '''
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-top">
-      <div>
-        <img class="foot-mark" src="/icon.svg" width="112" height="112" alt="" loading="lazy">
-        <p class="foot-line">Thanks for not feeding the birds.</p>
-        <div class="pick"><button type="button" class="btn lamp pick-go">Pick me a game</button><a class="pick-link" role="status"></a></div>
-      </div>
-      <nav class="foot-dir" aria-label="Footer">
-        <div class="play"><h3>Play</h3><div>''' + "".join('<a href="%s">%s</a>' % (g[1], g[0]) for g in GAMES) + '''</div></div>
-        <div><h3>Studio</h3><a href="/brand">Brand kit</a><a href="/brand#type">Crest typeface</a><a href="https://github.com/nulljosh/scold">Source</a></div>
-        <div><h3>Family</h3><a href="https://jaybulb.com">Jaybulb</a><a href="https://joshuatree.jaybulb.com">Joshua Tree</a><a href="https://flamingo.jaybulb.com">Flamingo</a></div>
-        <div><h3>Us</h3><a href="mailto:%s?subject=Scold">Say hello</a><a href="/privacy">Privacy</a></div>
-      </nav>
-    </div>
-    <p class="foot-meta">&copy; 2026 Joshua Trommel. Code and Crest are Apache 2.0. Made in British Columbia.</p>
+    <p class="foot-line">Thanks for not feeding the birds.</p>
+    <nav class="foot-dir" aria-label="Footer"><a href="/brand">Brand kit</a><a href="https://github.com/nulljosh/scold">Source</a><a href="https://jaybulb.com">Jaybulb</a><a href="mailto:%s?subject=Scold">Say hello</a><a href="/privacy">Privacy</a></nav>
+    <p class="foot-meta">&copy; 2026 Joshua Trommel. Made in British Columbia.</p>
   </div>
   <button type="button" class="dots" aria-label="Poke the footer bird"><canvas></canvas></button><p class="shoo" role="status"></p>
 </footer>
@@ -127,22 +116,15 @@ def index():
     desc = "Scold makes games in British Columbia: %s and %s. All playable in your browser." % (", ".join(g[0] for g in GAMES[:-1]), GAMES[-1][0])
     page = HEAD % dict(title="Scold. A flock of jays, also a game studio.", desc=desc, path="/", more="", cls="home")
     page += '''<header class="intro"><div class="wrap">
-  <p class="kicker">Scold</p>
   <h1>A flock of jays.<br>Also a game studio.</h1>
   <p class="sub">Nine games you can play in your browser, and one bird that would rather you didn't press its eye.</p>
   <div class="row"><a class="btn jay" href="#games">Play something</a><a class="more" href="/brand">Brand kit &rsaquo;</a></div>
 </div></header>
 
 <main id="main">
-<div class="wrap"><div class="win">
-  <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>scold</span></div>
-  <div class="hero" id="top">
+<div class="hero" id="top">
     <div class="scene" aria-hidden="true">%s</div>
     <div class="stage">
-      <div class="copy">
-        <p class="mark">scold</p>
-        <div class="row"><a class="btn lamp hero-go" href="#games">See the games</a></div>
-      </div>
       <div class="bird">
         <div class="glow"></div>
         <svg class="big" %s role="img" aria-label="The Scold bird: a blue jay whose head is a light bulb and whose eye is a D-pad">%s</svg>
@@ -155,7 +137,6 @@ def index():
     <div class="props" aria-hidden="true"></div>
     <div class="hud" hidden><span class="lives" role="img">%s</span><button type="button" class="mute" aria-pressed="false">Sound on</button></div>
   </div>
-</div></div>
 
 <section class="games" id="games"><div class="wrap">
   <h2 class="h rise">Nine games. Pick one.</h2>
