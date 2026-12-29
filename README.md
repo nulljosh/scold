@@ -4,10 +4,15 @@ A group of jays is called a scold. [Jaybulb](https://jaybulb.com) is one jay mak
 
 ## Games
 
-- [Vancouver Vice](https://vancouvervice.jaybulb.com): steal a car in the real Vancouver
-- [Ringtails](https://ringtails.jaybulb.com): raccoons in somebody else's house, for 1 to 8 players
+- [Crimecouver](https://crimecouver.jaybulb.com): steal a car in the real Vancouver
+- [Ringtails](https://ringtails.jaybulb.com): small animals in somebody else's house, for 1 to 8 players
 - [Lantern Jack](https://lanternjack.jaybulb.com): last ten minutes in the dark
+- [Ho Ho Horde](https://hohohorde.jaybulb.com): light twelve houses before midnight
 - [Gastown](https://gastown.jaybulb.com): send a crew out in the rain and raise the Steam Clock. Still being built
+- [Bedtime](https://bedtime.jaybulb.com): you are Mom, and there is no moon suit
+- [Joshémon](https://joshemon.jaybulb.com): a whole adventure on one Game Boy Advance cartridge
+- [Mirage](https://mirage.jaybulb.com): bring the water home
+- [Hamurapi](https://hamurapi.jaybulb.com): be king for ten years
 
 You can play all of them in your browser.
 
@@ -22,6 +27,7 @@ You can play all of them in your browser.
 
     pip install fonttools skia-pathops brotli
     python type/build_font.py    # the font
+    python tools/icon.py         # the app icon
     sh tools/site.sh             # the website, into site/
 
 Code and Crest are [Apache 2.0](LICENSE). The name, the bird and the logos [stay ours](NOTICE).

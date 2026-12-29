@@ -2,12 +2,14 @@
 
     python build_font.py [out_dir]      needs fonttools, skia-pathops
 
-Every letter is stems, squarish rounds and strokes with a flat cut. A weight is two numbers:
-S, how thick the uprights are, and T, how thick the horizontals are.
+Every letter is stems, squarish rounds and strokes with a flat cut, and every outside corner is
+rounded like the arms of the bird's D-pad. A weight is two numbers: S, how thick the uprights are,
+and T, how thick the horizontals are.
 """
 import math
 import os
 import sys
+import unicodedata
 from concurrent.futures import ProcessPoolExecutor
 
 import pathops
@@ -19,10 +21,17 @@ from pathops import LineCap, LineJoin, Path, PathOp
 
 FAMILY = "Crest"
 WEIGHTS = {"Regular": (400, 84, 74), "Semibold": (600, 116, 98), "Bold": (700, 142, 116), "Heavy": (800, 180, 142)}
-CAP, ASC, DESC, OV, K, BIG = 705, 745, -200, 10, 0.60, 4000
+CAP, ASC, DESC, OV, K, BIG = 705, 745, -200, 10, 0.68, 4000
+SOFT = 0.17                                     # corner radius, as a share of the upright
+
+
+def snap(*v):
+    """Two decimals. Skia drops whole shapes when an edge sits at -0.00000000000001 instead of 0."""
+    return [round(a, 2) + 0.0 for a in v]
 
 
 def poly(*pts):
+    pts = [tuple(snap(*q)) for q in pts]
     p = Path(); n = p.getPen(); n.moveTo(pts[0])
     for q in pts[1:]:
         n.lineTo(q)
@@ -36,11 +45,22 @@ def rect(x0, y0, x1, y1):
 
 def sup(x0, y0, x1, y1, k=K):
     """A squarish oval filling the box."""
+    x0, y0, x1, y1 = snap(x0, y0, x1, y1)
     cx, cy, a, b = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2 * k, (y1 - y0) / 2 * k
     p = Path(); n = p.getPen(); n.moveTo((x1, cy))
     n.curveTo((x1, cy + b), (cx + a, y1), (cx, y1)); n.curveTo((cx - a, y1), (x0, cy + b), (x0, cy))
     n.curveTo((x0, cy - b), (cx - a, y0), (cx, y0)); n.curveTo((cx + a, y0), (x1, cy - b), (x1, cy))
     n.closePath()
+    return p
+
+
+def dome(x0, y0, x1, y1, r):
+    """Straight sides under the top half of a squarish oval, as one outline."""
+    x0, y0, x1, y1, r = snap(x0, y0, x1, y1, r)
+    cx, cy, a, b = (x0 + x1) / 2, y1 - r, (x1 - x0) / 2 * K, r * K
+    p = Path(); n = p.getPen(); n.moveTo((x0, y0)); n.lineTo((x0, cy))
+    n.curveTo((x0, cy + b), (cx - a, y1), (cx, y1)); n.curveTo((cx + a, y1), (x1, cy + b), (x1, cy))
+    n.lineTo((x1, y0)); n.closePath()
     return p
 
 
@@ -71,6 +91,21 @@ def move(p, dx=0, dy=0, sx=1, sy=1):
 
 def ring(x0, y0, x1, y1, s, t):
     return cut(sup(x0, y0, x1, y1), sup(x0 + s, y0 + t, x1 - s, y1 - t))
+
+
+def soften(p, r):
+    """Round every outside corner by r: shrink the shape by r, then grow it back with round joins."""
+    def fat(q, w):
+        o = Path(q); o.stroke(w, LineCap.ROUND_CAP, LineJoin.ROUND_JOIN, 4); o.convertConicsToQuads()
+        o.simplify(fix_winding=True)
+        return o
+    for nudge in (0, .4, -.7, 1.3):          # skia gives up on a few exact coincidences; a hair wider works
+        try:
+            inner = cut(p, fat(p, 2 * r + nudge))
+            return add(inner, fat(inner, 2 * r + nudge))
+        except pathops.PathOpsError:
+            pass
+    raise ValueError("could not round this shape")
 
 
 class Pen:
@@ -132,10 +167,8 @@ def glyphs(S, T):
     def arch(x0, x1, top, ss=s):
         r_o, r_i = min(300, X * 0.52), min(280, X * 0.52) - t * 0.55
         lo, hi = x0 + ss - J - ss * 0.55, top + OV
-        outer = add(keep(sup(lo, hi - 2 * r_o, x1, hi), rect(-BIG, hi - r_o, BIG, BIG)), rect(lo, 0, x1, hi - r_o + 1))
-        il, ih = x0 + ss - J, hi - t
-        inner = add(keep(sup(il, ih - 2 * r_i, x1 - ss, ih), rect(-BIG, ih - r_i, BIG, BIG)),
-                    rect(il, -9, x1 - ss, ih - r_i + 1))
+        outer = dome(lo, 0, x1, hi, r_o)
+        inner = dome(x0 + ss - J, -9, x1 - ss, hi - t, r_i)
         return keep(cut(outer, inner), rect(x0 + ss * 0.5, 0, BIG, BIG))
 
     n = add(rect(0, 0, s, X), arch(0, wn, X))
@@ -467,13 +500,63 @@ def glyphs(S, T):
     put("check", Pen(0, H * .40).l(H * .24, H * .16).l(H * .72, H * .80).stroke(s, s * .96), lr, lr)
     cc = keep(C, rect(-BIG, -BIG, wO - 14, BIG))
     put("copyright", add(ring(0, -OV, 760, H + OV + 30, s * .62, t * .62), move(cc, 380 - wO * .24, H * .27, .48, .48)), lr, lr)
+
+    # ---- accents: the letter, then a mark centred over it (under it for the cedilla)
+    wa_ = s * .92
+    def mark(kind, cx, y):
+        if kind == "\u0301" or kind == "\u0300":                                  # acute, grave
+            q = poly((-wa_ * .75, y), (wa_ * .15, y), (wa_ * .75 + 30, y + 150), (-wa_ * .35 + 30, y + 150))
+            return move(q, dx=cx, sx=-1 if kind == "\u0300" else 1)
+        if kind == "\u0302":
+            return move(Pen(-105 - e * .2, y + t * .3).l(0, y + 122).l(105 + e * .2, y + t * .3).stroke(s * .84, t * .84), dx=cx)
+        if kind == "\u0308":
+            r = s * .46 + 10
+            return add(dot(cx - r - 26, y + r, r), dot(cx + r + 26, y + r, r))
+        if kind == "\u0303":
+            q = Pen(-120, y + 40).b((-60, y + 140), (-20, y + 100), (0, y + 80)).b((35, y + 45), (70, y + 40), (120, y + 110))
+            return move(q.stroke(t * .86, t * .86), dx=cx)
+        return move(Pen(10, 8).l(-18, -62).b((70, -62), (80, -170), (-60, -165)).stroke(s * .66, t * .66), dx=cx)   # cedilla
+
+    for ch in ACCENTED:
+        base, kind = unicodedata.normalize("NFD", ch)
+        path, adv = g[base]
+        if base == "i":
+            path = move(rect(0, 0, s, X), dx=ls)
+        b = path.bounds
+        cx = (b[0] + b[2]) / 2 + (10 if kind == "\u0327" else 0)
+        g["uni%04X" % ord(ch)] = (add(path, mark(kind, cx, (H if base.isupper() else X) + 62)), adv)
+
+    # ---- game prompts: arrows, the D-pad, a heart, a coin
+    def arrow(turn):
+        h, hw = H * .40, t * .5
+        q = poly((0, h - hw), (330, h - hw), (330, h - 230), (620, h), (330, h + 230), (330, h + hw), (0, h + hw))
+        a, b_ = turn
+        return q.transform(a, b_, -b_, a, 310 - a * 310 + b_ * h, h - b_ * 310 - a * h)
+    for n, turn in (("arrowright", (1, 0)), ("arrowup", (0, 1)), ("arrowleft", (-1, 0)), ("arrowdown", (0, -1))):
+        put(n, arrow(turn), lr, lr, arrow(turn).bounds[0])
+    pad = cut(add(rect(230, 0, 476, H), rect(0, 230, H, 476)), dot(H / 2, H / 2, 70))
+    put("dpad", pad, lr, lr)
+    k_ = 30.5
+    at = lambda x, y: ((x - 1) * k_, (22 - y) * k_)
+    heart = Path(); hn = heart.getPen(); hn.moveTo(at(12, 21.5))
+    for c1, c2, end in (((7, 17.5), (1, 12.8), (1, 7.3)), ((1, 3.7), (3.7, 1), (7, 1)), ((9, 1), (10.9, 2), (12, 3.7)),
+                        ((13.1, 2), (15, 1), (17, 1)), ((20.3, 1), (23, 3.7), (23, 7.3)), ((23, 12.8), (17, 17.5), (12, 21.5))):
+        hn.curveTo(at(*c1), at(*c2), at(*end))
+    hn.closePath()
+    put("heart", heart, lr, lr)
+    put("coin", cut(dot(H / 2, H / 2, H * .46), rect(H / 2 - s * .4, H * .28, H / 2 + s * .4, H * .72)), lr, lr)
+    put("ellipsis", add(dot(dr, dr - 2), dot(dr * 4.1, dr - 2), dot(dr * 7.2, dr - 2)), ls - 20, ls - 20)
+
     g["space"] = (Path(), round(232 - e * .25))
     nd = cut(rect(0, 0, 440, H), rect(60, 60, 380, H - 60))
     g[".notdef"] = (nd, 500)
     return g
 
 
-UNI = {**{c: ord(c) for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"},
+ACCENTED = "àâäéèêëîïôöùûüçñÀÂÄÇÉÈÊËÎÏÔÖÙÛÜÑ"
+UNI = {**{"uni%04X" % ord(c): ord(c) for c in ACCENTED},
+       **dict(arrowleft=0x2190, arrowup=0x2191, arrowright=0x2192, arrowdown=0x2193, dpad=0x271A, heart=0x2665, coin=0x25CF, ellipsis=0x2026),
+       **{c: ord(c) for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"},
        **{n: 48 + i for i, n in enumerate("zero one two three four five six seven eight nine".split())},
        **dict(space=32, exclam=33, quotedbl=34, numbersign=35, dollar=36, percent=37, ampersand=38, quotesingle=39, parenleft=40,
               parenright=41, asterisk=42, plus=43, comma=44, hyphen=45, period=46, slash=47, colon=58, semicolon=59, less=60, equal=61,
@@ -481,8 +564,13 @@ UNI = {**{c: ord(c) for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwx
               braceleft=123, bar=124, braceright=125, asciitilde=126, copyright=169, periodcentered=183, multiply=215, check=0x2713, endash=0x2013,
               emdash=0x2014, quoteleft=0x2018, quoteright=0x2019, quotedblleft=0x201C, quotedblright=0x201D)}
 
+def like(letters):
+    """The letters and their accented forms, as glyph names."""
+    return " ".join([*letters] + ["uni%04X" % ord(c) for c in ACCENTED if unicodedata.normalize("NFD", c)[0] in letters])
+
+
 KERN = """
-@AA=[A]; @VV=[V W Y]; @TT=[T]; @lo=[a c d e g o q s]; @vy=[v w y]; @rf=[r f]; @LL=[L]; @PF=[P F]; @dot=[period comma];
+@AA=[%(AA)s]; @VV=[V W Y]; @TT=[T]; @lo=[%(lo)s]; @vy=[v w y]; @rf=[r f]; @LL=[L]; @PF=[P F]; @dot=[period comma];
 @rd=[b e o p]; @qt=[quoteright quotedblright quotesingle quotedbl];
 feature kern {
  pos @AA @VV -%(a)d; pos @VV @AA -%(a)d; pos @AA @TT -%(a)d; pos @TT @AA -%(a)d;
@@ -508,6 +596,9 @@ def build(style, out):
         p = Path(p)
         p.convertConicsToQuads()
         p.simplify(fix_winding=True)
+        if n not in ("space", ".notdef"):
+            p = soften(p, S * SOFT)
+            p.convertConicsToQuads()
         p.draw(Cu2QuPen(pen, 0.6, reverse_direction=False))
         gl[n] = pen.glyph()
         mt[n] = adv
@@ -517,14 +608,14 @@ def build(style, out):
     ps = f"{FAMILY}-{style}"
     rib = style in ("Regular", "Bold")
     fb.setupNameTable({"familyName": FAMILY if rib else f"{FAMILY} {style}", "styleName": style if rib else "Regular",
-                       "uniqueFontIdentifier": f"1.000;{ps}", "fullName": f"{FAMILY} {style}", "psName": ps, "version": "Version 1.000",
+                       "uniqueFontIdentifier": f"2.000;{ps}", "fullName": f"{FAMILY} {style}", "psName": ps, "version": "Version 2.000",
                        "typographicFamily": FAMILY, "typographicSubfamily": style, "copyright": "Copyright 2026 Joshua Trommel"})
     fb.setupOS2(version=4, sTypoAscender=950, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=950, usWinDescent=260, sxHeight=round(526 + (S - 84) * .22),
                 sCapHeight=CAP, usWeightClass=wt, fsSelection=(0x20 if style == "Bold" else 0x40) | 0x80, achVendID="JAYB", fsType=0)
     fb.setupPost(underlinePosition=-110, underlineThickness=T)
     fb.font["head"].macStyle = 1 if style == "Bold" else 0
     k = 1 + (S - 84) / 300
-    addOpenTypeFeaturesFromString(fb.font, KERN % dict(a=58 * k, b=70 * k, c=38 * k, d=12 * k))
+    addOpenTypeFeaturesFromString(fb.font, KERN % dict(AA=like("A"), lo=like("acdegoqs"), a=58 * k, b=70 * k, c=38 * k, d=12 * k))
     path = os.path.join(out, f"{ps}.ttf")
     fb.save(path)
     fb.font.flavor = "woff2"

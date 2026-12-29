@@ -87,14 +87,15 @@ def p_colour():
 
 def p_type():
     L = [box(0, 0, 900, H, INK), text("Aa", M - 10, 480, 520, WHITE, "Heavy"), text("Crest", M, 880, 152, GOLD, "Heavy"),
-         text("Our own typeface, drawn from scratch.", M, 1024, 32, WHITE), text("Tall lowercase, squarish rounds.", M, 1072, 32, WHITE),
-         text("Its dots are the centre of the D-pad.", M, 1120, 32, WHITE)]
+         text("Our own typeface, drawn from scratch.", M, 1024, 32, WHITE), text("Tall lowercase, squarish rounds, soft corners.", M, 1072, 32, WHITE),
+         text("Its dots are the centre of the D-pad.", M, 1120, 32, WHITE), text("Version 2", M, 1330, 32, GOLD, "Bold")]
     y = 170
     for w in ("Heavy", "Bold", "Semibold", "Regular"):
         L += [text("Press start", 1020, y, 152, INK, w), text(w, 2060, y, 32, SLATE)]
         y += 168
     for i, s in enumerate(["ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz", "0123456789 & @ ? ! $ % # * + = ( )"]):
         L += [text(s, 1020, 880 + i * 88, 64, BLUE if i == 2 else INK, "Semibold")]
+    L += [text("é è ç ñ ô  \u2190 \u2191 \u2192 \u2193 \u271a \u2665 \u25cf", 1020, 1132, 46, INK, "Bold")]
     for i, (z, w, use) in enumerate([(72, "Heavy", "Titles"), (40, "Bold", "Buttons"), (32, "Regular", "Reading"), (24, "Regular", "Labels")]):
         x = 1020 + (0, 440, 730, 970)[i]
         L += [text(use, x, 1220, z, INK, w), text(w + " " + str(z), x, 1296, 24, SLATE)]
@@ -167,8 +168,8 @@ def p_use():
     L += [box(1440, 260, 330, 330, BLUE, 74)] + jay(1605, 425, 212, WHITE, BLUE, INK) + [text("App icon", 1440, 640, 32, SLATE, "Semibold")]
     L += [oval(2115, 425, 165, GOLD)] + jay(2115, 425, 200, INK, GOLD, INK, WHITE) + [text("Sticker", 1950, 640, 32, SLATE, "Semibold")]
     L += [box(1440, 720, 840, 238, BLUE, 40)] + lockup(1500, 839, 120, WHITE, body=WHITE, eye=BLUE, base=INK)
-    L += [text("Three games in,", 1960, 816, 32, WHITE, "Semibold"), text("no regrets.", 1960, 860, 32, WHITE, "Semibold"), text("Banner", 1440, 1005, 32, SLATE, "Semibold")]
-    for i, (s, bg, fg) in enumerate([("Ringtails", GOLD, INK), ("Lantern Jack", INK, WHITE), ("Vancouver Vice", BLUE, WHITE)]):
+    L += [text("Nine games in,", 1960, 816, 32, WHITE, "Semibold"), text("no regrets.", 1960, 860, 32, WHITE, "Semibold"), text("Banner", 1440, 1005, 32, SLATE, "Semibold")]
+    for i, (s, bg, fg) in enumerate([("Ringtails", GOLD, INK), ("Lantern Jack", INK, WHITE), ("Crimecouver", BLUE, WHITE)]):
         x = M + i * 730
         L += [box(x, 1090, 700, 250, bg, 40), text(s, x + 50, 1190, 72, fg, "Heavy"), text("a " + NAME + " game", x + 52, 1270, 32, fg, "Semibold")]
     L += [text("The name goes under every title the same way.", M, 1390, 32, SLATE, "Semibold")]
@@ -183,10 +184,17 @@ def logos():
     yield "logo/mark", 1024, 1024, None, jay(512, 512, 880), k
     yield "logo/mark-on-dark", 1024, 1024, None, jay(512, 512, 880, BLUE, WHITE, WHITE), k
     yield "logo/mark-one-colour", 1024, 1024, None, jay(512, 512, 880, INK, WHITE, INK, INK), k
-    yield "logo/icon", 1024, 1024, BLUE, jay(500, 512, 660, WHITE, BLUE, INK), k
     yield "logo/logo", 2850, 1024, None, lockup(80, 512, 800), k
     yield "logo/logo-on-dark", 2850, 1024, None, lockup(80, 512, 800, WHITE, body=BLUE, eye=WHITE, base=WHITE), k
     yield "logo/logo-stacked", 1400, 1500, None, jay(700, 520, 800) + [text(NAME, 700, 1210, 440, INK, "Heavy", True)], k
+
+
+def app_icon(page):
+    """The real app icon over its flat stand-in (tools/icon.py draws it, and Pixelmator specs take no pictures)."""
+    mask = "-size 330x330 xc:none -fill white -draw".split() + ["roundrectangle 0,0 329,329 74,74"]
+    subprocess.run(["magick", page + ".png", "(", os.path.join(OUT, "logo/icon.png"), "-resize", "330x330", "(", *mask, ")",
+                    "-alpha", "set", "-compose", "DstIn", "-composite", ")", "-geometry", "+1440+260", "-compose", "over", "-composite", page + ".png"], check=True)
+    subprocess.run(["magick", page + ".png", "-units", "PixelsPerInch", "-density", "72", page + ".pdf"], check=True)
 
 
 def main():
@@ -200,6 +208,8 @@ def main():
         if want("page/" + n):
             bg, layers = page()
             make(os.path.join(OUT, "kit", n), W, H, bg, layers, ("png", "pdf", "pxd"), keep=keep)
+            if n == "6-in-use":
+                app_icon(os.path.join(OUT, "kit", n))
     pdfs = [os.path.join(OUT, "kit", n + ".pdf") for n in PAGES]
     if all(map(os.path.exists, pdfs)):
         from pypdf import PdfWriter
@@ -207,11 +217,6 @@ def main():
         for p in pdfs:
             out.append(p)
         out.write(os.path.join(OUT, "kit", NAME + "-brand-kit.pdf"))
-    icon = os.path.join(OUT, "logo/icon.png")
-    if want("logo/icon"):
-        for px in (512, 180, 32):
-            subprocess.run(["sips", "-Z", str(px), icon, "--out", icon[:-4] + "-%d.png" % px], check=True, capture_output=True)
-
 
 if __name__ == "__main__":
     main()

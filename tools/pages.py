@@ -6,6 +6,8 @@ import math
 import os
 import random
 
+from games import FAQ, GAMES, SPECS
+
 SITE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site")
 MAIL = "info@jaybulb.com"
 
@@ -68,7 +70,7 @@ HEAD = '''<!doctype html>
 <link rel="canonical" href="https://scold.jaybulb.com%(path)s">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/Crest-Heavy.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Crest-Heavy.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/site.css">
 <script>document.documentElement.classList.add("js")</script>
@@ -76,16 +78,26 @@ HEAD = '''<!doctype html>
 <body class="%(cls)s">
 <a class="skip" href="#main">Skip to the page</a>
 ''' + DEFS + '''
-<div class="bar"><nav class="wrap nav" aria-label="Main"><a class="name" href="/">''' + JAY + '''<span>scold</span></a><a href="/#games">Games</a><a href="/brand">Brand</a><a class="hide-s" href="https://github.com/nulljosh/scold">GitHub</a></nav></div>
+<div class="bar solid"><nav class="wrap nav" aria-label="Main"><a class="name" href="/">''' + JAY + '''<span>scold</span></a><a class="hide-s" href="/#games">Games</a><a href="/brand">Brand</a><a class="hide-s" href="https://github.com/nulljosh/scold">GitHub</a><a class="cta" href="/#games">Play</a></nav></div>
 '''
+
+def foot(more=""):
+    return FOOT % (MAIL, more)
+
+
+HEART = '<svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.500C7 17.500 1 12.800 1 7.300C1 3.700 3.700 1 7 1C9 1 10.900 2 12 3.700C13.100 2 15 1 17 1C20.300 1 23 3.700 23 7.300C23 12.800 17 17.500 12 21.500Z"/></svg>'
 
 FOOT = '''
 <footer class="foot">
   <div class="wrap">
     <div class="foot-top">
-      <p class="foot-line">Thanks for not feeding the birds.</p>
+      <div>
+        <img class="foot-mark" src="/icon.svg" width="112" height="112" alt="" loading="lazy">
+        <p class="foot-line">Thanks for not feeding the birds.</p>
+        <div class="pick"><button type="button" class="btn lamp pick-go">Pick me a game</button><a class="pick-link" role="status"></a></div>
+      </div>
       <nav class="foot-dir" aria-label="Footer">
-        <div><h3>Play</h3><a href="https://vancouvervice.jaybulb.com">Vancouver Vice</a><a href="https://ringtails.jaybulb.com">Ringtails</a><a href="https://lanternjack.jaybulb.com">Lantern Jack</a><a href="https://gastown.jaybulb.com">Gastown</a></div>
+        <div class="play"><h3>Play</h3><div>''' + "".join('<a href="%s">%s</a>' % (g[1], g[0]) for g in GAMES) + '''</div></div>
         <div><h3>Studio</h3><a href="/brand">Brand kit</a><a href="/brand#type">Crest typeface</a><a href="https://github.com/nulljosh/scold">Source</a></div>
         <div><h3>Family</h3><a href="https://jaybulb.com">Jaybulb</a><a href="https://joshuatree.jaybulb.com">Joshua Tree</a><a href="https://flamingo.jaybulb.com">Flamingo</a></div>
         <div><h3>Us</h3><a href="mailto:%s?subject=Scold">Say hello</a><a href="/privacy">Privacy</a></div>
@@ -99,64 +111,57 @@ FOOT = '''
 </body>
 </html>
 '''
-def foot(more=""):
-    return FOOT % (MAIL, more)
 
 
-HEART = '<svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.500C7 17.500 1 12.800 1 7.300C1 3.700 3.700 1 7 1C9 1 10.900 2 12 3.700C13.100 2 15 1 17 1C20.300 1 23 3.700 23 7.300C23 12.800 17 17.500 12 21.500Z"/></svg>'
-
-# Most impressive first.
-GAMES = [
-    ("Vancouver Vice", "https://vancouvervice.jaybulb.com", "/play", "vancouver-vice", True, "Driving through downtown Vancouver",
-     "Rent is four grand and it rains nine months a year.", "Steal a car on Granville and lose the cops on the Burrard Bridge, on a map of the real city."),
-    ("Ringtails", "https://ringtails.jaybulb.com", "/play/", "ringtails", True, "Raccoons in hats fighting over a living room",
-     "Raccoons in somebody else's house.", "A party game for 1 to 8, everybody playing at once. Bots fill the empty seats. Works with keyboards, gamepads and thumbs."),
-    ("Lantern Jack", "https://lanternjack.jaybulb.com", "/play/", "lantern-jack", True, "A small hero surrounded by a crowd of monsters at night",
-     "Last ten minutes in the dark.", "You move, your weapons fire on their own, and the crowd keeps growing. Beat the boss and let the sun out."),
-    ("Gastown", "https://gastown.jaybulb.com", "/app/", "gastown", True, "A crew of four standing in the rain by their first shelter and generator",
-     "Raise the Steam Clock.", "Send a crew out in the rain, build machines that run themselves, and keep the lights on. You can play it now, but we're still building it.", "Still being built"),
-]
-
-
-def game(name, url, play, img, film, alt, lead, words, badge=""):
-    pic = '<img src="/img/%s.jpg" width="1280" height="720" alt="%s" loading="lazy">' % (img, alt)
-    if film:
-        pic += '<video data-src="/img/%s.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>' % img
+def game(name, url, play, img, alt, lead, words, badge):
+    pic = ('<img src="/img/%s.jpg" width="1280" height="720" alt="%s" loading="lazy">'
+           '<video data-src="/img/%s.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>') % (img, alt, img)
     return '''<article class="game rise">
     <a class="shot" href="%s" aria-label="%s">%s</a>
-    <div><h3>%s</h3>%s<p><b>%s</b> %s</p>
-    <div class="row"><a class="btn jay" href="%s%s" aria-label="Play %s">Play</a><a class="btn line" href="%s" aria-label="About %s">About it</a></div></div>
+    <h3>%s</h3>%s<p><b>%s</b> %s</p>
+    <div class="row"><a class="btn jay" href="%s%s" aria-label="Play %s">Play</a><a class="more" href="%s" aria-label="About %s">About it &rsaquo;</a></div>
   </article>''' % (url, name, pic, name, '<span class="badge">%s</span>' % badge if badge else "", lead, words, url, play, name, url, name)
 
 
 def index():
-    desc = "Scold makes games in British Columbia: Vancouver Vice, Ringtails, Lantern Jack and Gastown. All free, all playable in your browser."
+    desc = "Scold makes games in British Columbia: %s and %s. All playable in your browser." % (", ".join(g[0] for g in GAMES[:-1]), GAMES[-1][0])
     page = HEAD % dict(title="Scold. A flock of jays, also a game studio.", desc=desc, path="/", more="", cls="home")
-    page += '''<header class="hero" id="top">
-  <div class="scene" aria-hidden="true">%s</div>
-  <div class="wrap stage">
-    <div class="copy">
-      <h1>scold</h1>
-      <p class="tag">A flock of jays.<br>Also a game studio.</p>
-      <div class="row"><a class="btn lamp hero-go" href="#games">See the games</a></div>
-    </div>
-    <div class="bird">
-      <div class="glow"></div>
-      <svg class="big" %s role="img" aria-label="The Scold bird: a blue jay whose head is a light bulb and whose eye is a D-pad">%s</svg>
-      <p class="bubble" role="status"><span>Go on, press the eye.</span></p>
-      <button class="eye" type="button" aria-label="Press the bird's eye"></button>
-      <div class="over" hidden><p class="over-t">Game over</p><p class="over-n"></p><button type="button" class="btn lamp again">Continue</button></div>
-    </div>
-  </div>
-  <svg class="front" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 96C260 20 560 118 860 84S1330 14 1600 66V201H0Z"/></svg>
-  <div class="props" aria-hidden="true"></div>
-  <div class="hud" hidden><span class="lives" role="img">%s</span><button type="button" class="mute" aria-pressed="false">Sound on</button></div>
-</header>
+    page += '''<header class="intro"><div class="wrap">
+  <p class="kicker">Scold</p>
+  <h1>A flock of jays.<br>Also a game studio.</h1>
+  <p class="sub">Nine games you can play in your browser, and one bird that would rather you didn't press its eye.</p>
+  <div class="row"><a class="btn jay" href="#games">Play something</a><a class="more" href="/brand">Brand kit &rsaquo;</a></div>
+</div></header>
 
 <main id="main">
+<div class="wrap"><div class="win">
+  <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>scold</span></div>
+  <div class="hero" id="top">
+    <div class="scene" aria-hidden="true">%s</div>
+    <div class="stage">
+      <div class="copy">
+        <p class="mark">scold</p>
+        <div class="row"><a class="btn lamp hero-go" href="#games">See the games</a></div>
+      </div>
+      <div class="bird">
+        <div class="glow"></div>
+        <svg class="big" %s role="img" aria-label="The Scold bird: a blue jay whose head is a light bulb and whose eye is a D-pad">%s</svg>
+        <p class="bubble" role="status"><span>Go on, press the eye.</span></p>
+        <button class="eye" type="button" aria-label="Press the bird's eye"></button>
+        <div class="over" hidden><p class="over-t">Game over</p><p class="over-n"></p><button type="button" class="btn lamp again">Continue</button></div>
+      </div>
+    </div>
+    <svg class="front" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 96C260 20 560 118 860 84S1330 14 1600 66V201H0Z"/></svg>
+    <div class="props" aria-hidden="true"></div>
+    <div class="hud" hidden><span class="lives" role="img">%s</span><button type="button" class="mute" aria-pressed="false">Sound on</button></div>
+  </div>
+</div></div>
+
 <section class="games" id="games"><div class="wrap">
-  <h2 class="rise">Four games, all free.</h2>
+  <h2 class="h rise">Nine games. Pick one.</h2>
+  <div class="shelf-g">
   %s
+  </div>
 </div></section>
 
 <section class="flock"><div class="wrap">
@@ -167,12 +172,24 @@ def index():
   <div class="birds" aria-hidden="true">%s</div>
 </section>
 
+<section class="specs"><div class="wrap narrow rise">
+  <h2 class="h">Tech specs</h2>
+  <dl>%s</dl>
+</div></section>
+
+<section class="faq"><div class="wrap narrow rise">
+  <h2 class="h">Questions.</h2>
+  %s
+</div></section>
+
 <section class="peek"><div class="wrap rise">
   <div><h2 class="h">Steal our homework.</h2><p>The logo, the colours, our own typeface and every button, on one page.</p></div>
   <a class="btn lamp" href="/brand">Open the brand kit</a>
 </div></section>
 </main>
-''' % (scene(), BOX, BIRD, HEART * 4, "\n  ".join(game(*g) for g in GAMES), JAY * 6)
+''' % (scene(), BOX, BIRD, HEART * 4, "\n  ".join(game(*g) for g in GAMES), JAY * 6,
+       "".join("<div><dt>%s</dt><dd>%s</dd></div>" % s for s in SPECS),
+       "".join("<details><summary>%s</summary><p>%s</p></details>" % f for f in FAQ))
     return page + foot('\n<script src="/bird.js" defer></script>')
 
 
@@ -185,8 +202,9 @@ PAD = '<svg viewBox="0 0 100 100" aria-label="D-pad" role="img"><rect x="32" y="
 def brand():
     tiles = [("", "Blue", "mark"), ("t-night", "On dark", "mark-on-dark"), ("t-jay", "White on blue", "icon"), ("t-lamp", "On yellow", None), ("t-one", "One colour", "mark-one-colour")]
     marks = "".join('<div class="tile %s">%s<p>%s%s</p></div>' % (c, JAY, n, ' <a href="/kit/logo/%s.svg" download>SVG<span class="vh">, %s</span></a>' % (f, n) if f else "") for c, n, f in tiles)
+    marks += '<div class="tile t-icon"><img src="/icon.svg" width="1024" height="1024" alt="The app icon: the bird as a lit bulb, filling a blue tile"><p>App icon <a href="/kit/logo/icon.svg" download>SVG<span class="vh">, app icon</span></a></p></div>'
     sw = "".join('<button type="button" class="sw %s" data-hex="%s" style="background:%s;color:%s"><b>%s</b><span>%s</span><em>%s</em></button>' % (cls, h, h, ink, n, use, h) for n, h, use, ink, cls in COLOURS)
-    glyphs = "".join("<span>%s</span>" % c for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789?!$%#@*+").replace("&", "&amp;")
+    glyphs = "".join("<span>%s</span>" % c for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789?!$%#@*+éèêàçôîûñ←↑→↓✚♥●").replace("&", "&amp;")
     page = HEAD % dict(title="Scold brand kit", desc="The Scold logo, colours, Crest typeface, buttons and rules, with everything to download.", path="/brand", more="", cls="brand")
     page += '''<header class="bhero"><div class="wrap">
   <div><h1>Brand kit</h1><p class="tag">Everything a jay needs to look like the rest of the flock.</p>
@@ -212,8 +230,8 @@ def brand():
 
 <section class="type" id="type"><div class="wrap">
   <h2 class="h">Crest</h2>
-  <p class="lead">Our own typeface, drawn from scratch by one short program. Tall lowercase, squarish rounds, and dots borrowed from the middle of the D-pad. Type over it.</p>
-  <input class="try" value="Press start" aria-label="Type anything to try Crest" spellcheck="false" autocomplete="off" maxlength="40">
+  <p class="lead">Our own typeface, drawn from scratch by one short program. Version 2 rounds every corner like the arms of the D-pad, squares off the curves, and adds accents, arrows, hearts and coins. Type over it.</p>
+  <input class="try" value="Press start ✚" aria-label="Type anything to try Crest" spellcheck="false" autocomplete="off" maxlength="40">
   <div class="weights" role="group" aria-label="Weight"><button type="button" data-w="400" aria-pressed="false">Regular</button><button type="button" data-w="600" aria-pressed="false">Semibold</button><button type="button" data-w="700" aria-pressed="false">Bold</button><button type="button" data-w="800" aria-pressed="true">Heavy</button></div>
   <div class="glyphs" aria-hidden="true">%s</div>
 </div></section>
@@ -230,15 +248,23 @@ def brand():
       <h3>Prompts</h3>
       <div class="prompts">%s<i style="background:var(--go)">A</i><i style="background:var(--stop)">B</i><i style="background:var(--jay);color:#fff">X</i><i style="background:var(--lamp)">Y</i></div>
       <p>Xbox shown. Always match the player's controller.</p>
-      <h3>Corners and space</h3>
-      <div class="corners"><i style="border-radius:8px">8</i><i style="border-radius:24px">24</i><i style="border-radius:48px">48</i></div>
-      <p>Space goes up in steps of 8.</p>
     </div>
     <div class="pause">
       <div class="pause-top"><span class="lives" role="img" aria-label="3 of 4 lives">%s</span><span class="coins"><i></i>1,024</span></div>
       %s<p class="over-t">Game paused</p>
       <button type="button" class="btn lamp">Keep playing</button><button type="button" class="btn row-b">Controls</button><button type="button" class="btn row-b">Save and quit</button>
     </div>
+  </div>
+</div></section>
+
+<section id="system"><div class="wrap">
+  <h2 class="h">The system</h2>
+  <p class="lead">The same few numbers everywhere. They all live in <a href="/tokens.css">tokens.css</a>.</p>
+  <div class="sys">
+    <div><h3>Space</h3><div class="steps"><i style="width:8px"></i><i style="width:16px"></i><i style="width:24px"></i><i style="width:32px"></i><i style="width:48px"></i><i style="width:64px"></i><i style="width:96px"></i></div><p>Up in eights: 8, 16, 24, 32, 48, 64, 96.</p></div>
+    <div><h3>Corners</h3><div class="corners"><i style="border-radius:var(--r-s)">8</i><i style="border-radius:var(--r-b)">16</i><i style="border-radius:var(--r-m)">24</i><i style="border-radius:999px">Pill</i></div><p>Pill on the page, 16 in a menu, 24 for cards.</p></div>
+    <div><h3>Depth</h3><div class="corners"><i class="e1">1</i><i class="e2">2</i></div><p>Flat until it can be picked up. 1 for cards, 2 for windows.</p></div>
+    <div><h3>Motion</h3><div class="corners"><button type="button" class="pop">Pop</button></div><p>Things overshoot a little, then settle. Off when the player asks for less motion.</p></div>
   </div>
 </div></section>
 
@@ -258,11 +284,11 @@ def brand():
 def privacy():
     page = HEAD % dict(title="Privacy: Scold", desc="What this website keeps, which is very little.", path="/privacy", more="", cls="plain")
     return page + '''<main id="main" class="page"><h1>Privacy</h1>
-<p>Last updated December 24, 2026</p>
+<p>Last updated December 29, 2026</p>
 <h2>This website</h2><p>No accounts, no cookies and no ads. The site is served by Cloudflare, which keeps standard request logs and counts visits. What you type to try the typeface stays in your browser. So does how many times you poked the bird.</p>
-<h2>The games</h2><p>Each game has its own page: <a href="https://ringtails.jaybulb.com/privacy">Ringtails</a>, <a href="https://lanternjack.jaybulb.com/privacy">Lantern Jack</a>, <a href="https://vancouvervice.jaybulb.com/privacy">Vancouver Vice</a> and <a href="https://gastown.jaybulb.com/privacy">Gastown</a>.</p>
+<h2>The games</h2><p>Each game has its own page: %s.</p>
 <h2>Contact</h2><p>Questions: <a href="mailto:%s">%s</a></p></main>
-''' % (MAIL, MAIL) + foot()
+''' % (", ".join('<a href="%s/privacy">%s</a>' % (g[1], g[0]) for g in GAMES), MAIL, MAIL) + foot()
 
 
 if __name__ == "__main__":

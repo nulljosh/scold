@@ -13,6 +13,9 @@ A jay whose head is a light bulb and whose eye is a D-pad.
 - Four versions: blue, on dark, white on blue, one colour
 - Don't recolour it, put blue on blue, or leave parts out
 
+## App icon
+The same bird filling the tile, drawn as a lit bulb: glass head, raised D-pad, gold beak, metal base, on a blue that darkens downward. `tools/icon.py` shades the approved shapes and writes the SVG, the PNGs and `Scold.icon`. Shading is for the icon only. The logo stays flat.
+
 ## Colour
 
 | Name | Hex | Use |
@@ -30,7 +33,17 @@ A jay whose head is a light bulb and whose eye is a D-pad.
 Small words need a contrast of 4.5 or better. Go and Stop always carry a tick or a cross.
 
 ## Crest
-Heavy for titles, Bold for buttons, Regular for reading. On a 1080p game screen: 72, 40, 32 and never under 24.
+Version 2. Squarish rounds, every outside corner rounded like the arms of the D-pad, dots from its centre. Heavy for titles, Bold for buttons, Regular for reading. On a 1080p game screen: 72, 40, 32 and never under 24.
+
+Besides the alphabet it has French and Spanish accents, and the things a game needs: ← ↑ → ↓ arrows, ✚ D-pad, ♥ life, ● coin, …
+
+## The system
+All in `site/tokens.css`.
+
+- Space: 8, 16, 24, 32, 48, 64, 96
+- Corners on the web: 8, 16 (buttons in a menu), 24 (cards, windows), pill (buttons on the page). Game screens keep 8, 24, 48
+- Depth: flat until it can be picked up. `--shadow-1` for cards, `--shadow-2` for windows
+- Motion: `--pop` overshoots a little then settles. None when the player asks for less motion
 
 ## Game screens
 - Space in steps of 8. Corners 8, 24 or 48

@@ -2,13 +2,12 @@
 const all = (s, el = document) => [...el.querySelectorAll(s)], one = s => document.querySelector(s);
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-const bar = one(".bar"), top_ = one(".hero, .bhero"), birds = one(".birds");
+const bar = one(".bar"), top_ = one(".bhero"), birds = one(".birds");
 let due = false;
 function scrolled() {
   due = false;
-  if (top_) bar.classList.toggle("solid", scrollY > (one(".hero") ? 110 : top_.offsetHeight - 90));
+  if (top_) bar.classList.toggle("solid", scrollY > top_.offsetHeight - 90);
   if (!calm.matches) {
-    if (scrollY < innerHeight * 1.2) one(".hero")?.style.setProperty("--p", scrollY);
     // The yellow flock climbs up as you reach it.
     if (birds) {
       const r = birds.getBoundingClientRect();
@@ -102,6 +101,23 @@ if (dots) (() => { // a function, not a bare block: Safari 16 loses variables th
     say.textContent = ["Rude.", `That's ${count.toLocaleString("en-CA")} dots you just hurt.`, "There's a bigger one at the top. Bother that one.", "I'm telling the flock."][pokes++ % 4];
   });
 })();
+
+// Footer: can't decide? Spin the names and land on one.
+const pick = one(".pick-go");
+pick?.addEventListener("click", () => {
+  const games = all(".foot-dir .play a"), link = one(".pick-link");
+  let turns = calm.matches ? 1 : 12;
+  pick.disabled = true;
+  link.textContent = "";
+  (function spin() {
+    const game = games[Math.random() * games.length | 0];
+    pick.textContent = game.textContent;
+    if (--turns > 0) return setTimeout(spin, 70 + (12 - turns) * 9);
+    link.href = game.href; link.textContent = `Play ${game.textContent} \u203a`;
+    pick.textContent = "Pick again"; pick.disabled = false;
+    dispatchEvent(new CustomEvent("peep"));
+  })();
+});
 
 // Brand page
 const word = one(".try"), weights = all(".weights button");

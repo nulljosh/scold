@@ -110,7 +110,7 @@
     },
     function splat() {
       say("Wait for it.");
-      const b = one(".hero-go"), r = spot(b), wide = hero.clientWidth, y = Math.max(76, spot(one("h1")).y - 40), ms = 1900, size = 84;
+      const b = one(".hero-go"), r = spot(b), wide = hero.clientWidth, y = Math.max(76, spot(one(".mark")).y - 40), ms = 1900, size = 84;
       const fly = prop("fly", JAY, 0, y); fly.style.width = size + "px";
       const x = r.x + r.w + 10, when = (x + size + 20) / (wide + size * 2 + 40);
       move(fly, [{ transform: `translate(${-size - 20}px,0)` }, { transform: `translate(${wide + size + 20}px,-20px)` }], ms, { easing: "linear" });
