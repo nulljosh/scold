@@ -18,8 +18,8 @@ GAMES = [
      "A very rich duck, a very deep vault.", "Ninety seconds to grab gems and leap through hoops in your own gold. Works on phones.", ""),
     ("Joshémon", "https://joshemon.jaybulb.com", "/#play", "joshemon", "A trainer walking through tall grass in a top down pixel world",
      "A whole adventure on one tiny cartridge.", "A monster collecting RPG for the Game Boy Advance, with 105 creatures, a region and songs of our own.", ""),
-    ("Mirage", "https://mirage.jaybulb.com", "/#game", "mirage", "A small traveller jumping across the roofs of a desert town",
-     "Bring the water home.", "A small desert platformer that runs inside Joshua Tree, a computer built from scratch.", ""),
+    ("Dowser", "https://dowser.jaybulb.com", "/#game", "dowser", "A small traveller jumping across the roofs of a desert town",
+     "Bring the water home.", "A small desert platformer about a borrowed walking stick and a town that is out of water.", ""),
     ("Hamurapi", "https://hamurapi.jaybulb.com", "/play/", "hamurapi", "A drawn city by a river with fields of grain",
      "Be king for ten years.", "The 1968 classic, drawn. Feed your people, plant your fields and keep your crown.", ""),
 ]

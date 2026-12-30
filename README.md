@@ -11,7 +11,7 @@ A group of jays is called a scold. [Jaybulb](https://jaybulb.com) is one jay mak
 - [Gastown](https://gastown.jaybulb.com): send a crew out in the rain and raise the Steam Clock. Still being built
 - [Bedtime](https://bedtime.jaybulb.com): you are Mom, and there is no moon suit
 - [Joshémon](https://joshemon.jaybulb.com): a whole adventure on one Game Boy Advance cartridge
-- [Mirage](https://mirage.jaybulb.com): bring the water home
+- [Dowser](https://dowser.jaybulb.com): bring the water home
 - [Hamurapi](https://hamurapi.jaybulb.com): be king for ten years
 
 You can play all of them in your browser.
