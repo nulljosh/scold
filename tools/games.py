@@ -14,6 +14,8 @@ GAMES = [
      "Raise the Steam Clock.", "Send a crew out in the rain, build machines that run themselves, and keep the lights on.", "Still being built"),
     ("Bedtime", "https://bedtime.jaybulb.com", "/#stage", "bedtime", "A mom running around a busy house with three kids and two small dogs",
      "There is no moon suit.", "You are Mom, with three kids, two miniature dogs, a stove, a washer and about thirteen hours.", ""),
+    ("Sterling", "https://sterling.jaybulb.com", "/play/", "sterling", "A duck in a top hat swimming through a vault of gold coins",
+     "A very rich duck, a very deep vault.", "Ninety seconds to grab gems and leap through hoops in your own gold. Works on phones.", ""),
     ("Joshémon", "https://joshemon.jaybulb.com", "/#play", "joshemon", "A trainer walking through tall grass in a top down pixel world",
      "A whole adventure on one tiny cartridge.", "A monster collecting RPG for the Game Boy Advance, with 105 creatures, a region and songs of our own.", ""),
     ("Mirage", "https://mirage.jaybulb.com", "/#game", "mirage", "A small traveller jumping across the roofs of a desert town",
@@ -22,7 +24,7 @@ GAMES = [
      "Be king for ten years.", "The 1968 classic, drawn. Feed your people, plant your fields and keep your crown.", ""),
 ]
 
-SPECS = [("Games", "Nine, and more on the way."), ("Runs in", "Your browser. Lantern Jack also downloads for Mac, Windows and Linux."),
+SPECS = [("Games", "Ten, and more on the way."), ("Runs in", "Your browser. Lantern Jack also downloads for Mac, Windows and Linux."),
          ("Typeface", "Crest 2, our own, free to use under Apache 2.0."), ("Made in", "British Columbia.")]
 FAQ = [("What is Scold?", "A small game studio, cousin of Jaybulb. A group of jays is called a scold."),
        ("Where do I play?", "Press Play on any game. It opens in your browser, on a phone or a computer."),
