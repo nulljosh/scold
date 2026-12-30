@@ -22,9 +22,11 @@ GAMES = [
      "Bring the water home.", "A small desert platformer about a borrowed walking stick and a town that is out of water.", ""),
     ("Hamurapi", "https://hamurapi.jaybulb.com", "/play/", "hamurapi", "A drawn city by a river with fields of grain",
      "Be king for ten years.", "The 1968 classic, drawn. Feed your people, plant your fields and keep your crown.", ""),
+    ("Sockeye", "https://sockeye.jaybulb.com", "/play.html", "sockeye", "Blue cells on a white grid, a glider gun firing across the board",
+     "Draw it, press play, watch.", "Conway's Game of Life on a board with no edges. You set the start and the cells play it out.", ""),
 ]
 
-SPECS = [("Games", "Ten, and more on the way."), ("Runs in", "Your browser. Lantern Jack also downloads for Mac, Windows and Linux."),
+SPECS = [("Games", "Eleven, and more on the way."), ("Runs in", "Your browser. Lantern Jack also downloads for Mac, Windows and Linux."),
          ("Typeface", "Crest 2, our own, free to use under Apache 2.0."), ("Made in", "British Columbia.")]
 FAQ = [("What is Scold?", "A small game studio, cousin of Jaybulb. A group of jays is called a scold."),
        ("Where do I play?", "Press Play on any game. It opens in your browser, on a phone or a computer."),
