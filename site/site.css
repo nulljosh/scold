@@ -114,12 +114,12 @@ svg.layer{bottom:0;height:78%}
 .rise{transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .js .rise:not(.seen){opacity:0;transform:translateY(48px)}
 
-/* games: nine cards, the first one across both columns */
+/* games: the first card spans both columns, and so does the last when it would sit alone */
 .games{padding:112px 0 96px}
 .games h2{text-align:center}
 .shelf-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 32px;margin-top:56px}
 .game{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
-.game:first-child{grid-column:1/-1}
+.game:first-child,.game:last-child:nth-child(even){grid-column:1/-1}
 .shot{display:block;position:relative;width:100%;border-radius:var(--r-m);overflow:hidden;box-shadow:var(--shadow-1);transition:transform .35s var(--pop),box-shadow .35s}
 .shot:hover{transform:translateY(-6px);box-shadow:var(--shadow-2)}
 .shot:focus-visible{border-radius:var(--r-m)}
