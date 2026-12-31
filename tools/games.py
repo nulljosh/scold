@@ -6,6 +6,8 @@ GAMES = [
      "Rent is four grand and it rains nine months a year.", "Steal a car on Granville and lose the cops on the Burrard Bridge, on a map of the real city.", ""),
     ("Ringtails", "https://ringtails.jaybulb.com", "/play/", "ringtails", "Raccoons in hats fighting over a living room",
      "Small animals in somebody else's house.", "A party game for 1 to 8, everybody playing at once. Bots fill the empty seats. Keyboards, gamepads and thumbs all work.", ""),
+    ("Bagholder", "https://bagholder.jaybulb.com", "/", "bagholder", "A suited arm holding a red phone at a desk while an old woman talks",
+     "A gold mine with no gold in it.", "Sell bad stock over the phone on Howe Street in 1989, get out before it crashes, then meet everyone you called.", ""),
     ("Lantern Jack", "https://lanternjack.jaybulb.com", "/play/", "lantern-jack", "A small hero surrounded by a crowd of monsters at night",
      "Last ten minutes in the dark.", "You move, your weapons fire on their own, and the crowd keeps growing. Beat the boss and let the sun out.", ""),
     ("Ho Ho Horde", "https://hohohorde.jaybulb.com", "/#stage", "ho-ho-horde", "Lighting a house on a snowy night, then a small game behind its door",
@@ -26,7 +28,7 @@ GAMES = [
      "Draw it, press play, watch.", "Conway's Game of Life on a board with no edges. You set the start and the cells play it out.", ""),
 ]
 
-SPECS = [("Games", "Eleven, and more on the way."), ("Runs in", "Your browser. Lantern Jack also downloads for Mac, Windows and Linux."),
+SPECS = [("Games", "Twelve, and more on the way."), ("Runs in", "Your browser. Lantern Jack also downloads for Mac, Windows and Linux."),
          ("Typeface", "Crest 2, our own, free to use under Apache 2.0."), ("Made in", "British Columbia.")]
 FAQ = [("What is Scold?", "A small game studio, cousin of Jaybulb. A group of jays is called a scold."),
        ("Where do I play?", "Press Play on any game. It opens in your browser, on a phone or a computer."),

@@ -117,7 +117,7 @@ def index():
     page = HEAD % dict(title="Scold. A flock of jays, also a game studio.", desc=desc, path="/", more="", cls="home")
     page += '''<header class="intro"><div class="wrap">
   <h1>A flock of jays.<br>Also a game studio.</h1>
-  <p class="sub">Eleven games you can play in your browser, and one bird that would rather you didn't press its eye.</p>
+  <p class="sub">Twelve games you can play in your browser, and one bird that would rather you didn't press its eye.</p>
   <div class="row"><a class="btn jay" href="#games">Play something</a><a class="more" href="/brand">Brand kit &rsaquo;</a></div>
 </div></header>
 
@@ -139,7 +139,7 @@ def index():
   </div>
 
 <section class="games" id="games"><div class="wrap">
-  <h2 class="h rise">Eleven games. Pick one.</h2>
+  <h2 class="h rise">Twelve games. Pick one.</h2>
   <div class="shelf-g">
   %s
   </div>
